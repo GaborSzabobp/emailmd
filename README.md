@@ -118,3 +118,21 @@ Contributions are welcome! Feel free to open an [issue](https://github.com/anypo
 ## License
 
 MIT
+
+
+## Monitoring
+
+emailmd exposes Prometheus metrics at `/actuator/prometheus`.
+
+### Key Metrics
+- `http_server_requests_seconds` — request latency (p50/p95/p99)
+- `http_server_requests_total` — request count by status code
+- `database_connections_active` — connection pool utilization
+- `jvm_memory_used_bytes` — heap usage
+- `emailmd_items_created_total` — business metric
+
+### Grafana Dashboard
+Import `monitoring/emailmd-dashboard.json` for a pre-built dashboard.
+
+### Alerts
+Example Prometheus rules in `monitoring/alerts.yml`.
